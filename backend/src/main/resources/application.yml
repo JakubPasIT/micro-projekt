@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: jdbc:postgresql://postgres-db:5432/shopdb
+    username: user
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery:8761/eureka/

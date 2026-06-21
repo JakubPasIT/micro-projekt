@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Mikroserwisy</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; }
+        .hidden { display: none; }
+        table { border-collapse: collapse; width: 40%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #f4f4f4; }
+    </style>
+</head>
+<body>
+<div id="loginForm">
+    <h2>Logowanie</h2>
+    <input type="text" id="user" placeholder="admin"><br><br>
+    <input type="password" id="pass" placeholder="admin"><br><br>
+    <button onclick="login()">Zaloguj</button>
+</div>
+<div id="content" class="hidden">
+    <h2>Baza Produktów</h2>
+    <button onclick="loadData()">Pobierz dane z PostgreSQL</button>
+    <table>
+        <thead><tr><th>ID</th><th>Nazwa</th><th>Cena</th></tr></thead>
+        <tbody id="rows"></tbody>
+    </table>
+</div>
+<script>
+    function login() {
+        if(document.getElementById('user').value==='admin' && document.getElementById('pass').value==='admin') {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('content').classList.remove('hidden');
+        } else alert('Zły login/hasło!');
+    }
+    async function loadData() {
+        const res = await fetch('http://localhost:8080/api/products');
+        const data = await res.json();
+        const tbody = document.getElementById('rows');
+        tbody.innerHTML = '';
+        data.forEach(p => {
+            tbody.innerHTML += `<tr><td>${p.id}</td><td>${p.name}</td><td>${p.price} PLN</td></tr>`;
+        });
+    }
+</script>
+</body>
+</html>
